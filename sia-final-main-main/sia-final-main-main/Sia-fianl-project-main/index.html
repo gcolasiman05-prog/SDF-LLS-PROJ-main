@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121212" />
+    <title>ZenTask Harmony</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">✓</div>
+                <div class="brand-text">ZenTask</div>
+            </div>
+
+            <div class="nav-group">
+                <button type="button" class="nav-button active" data-view="board">
+            <span class="nav-icon">📋</span>
+            <span>Board</span>
+          </button>
+                <button type="button" class="nav-button" data-view="calendar">
+            <span class="nav-icon">📅</span>
+            <span>Calendar</span>
+          </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <button type="button" id="themeToggle" class="sidebar-button">
+            <span>🌙</span>
+            <span>Theme</span>
+          </button>
+
+                <div class="profile-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User avatar" />
+                    <div class="profile-text">
+                        <span>Alex Rivera</span>
+                        <span>PRO ACCOUNT</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <h1 id="pageTitle">Task Board</h1>
+                    <p id="pageSubtitle">Ready to be productive? You have 0 tasks pending.</p>
+                    <p id="supabaseStatus" class="status-text">Supabase status: waiting for data...</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <span>🔎</span>
+                        <input id="searchInput" type="search" placeholder="Find a task..." autocomplete="off" />
+                    </div>
+                    <button type="button" id="newTaskButton" class="primary-button">+ New Task</button>
+                </div>
+            </header>
+
+            <section id="content" class="content"></section>
+        </main>
+    </div>
+
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 id="modalTitle">New Mission</h2>
+                <button type="button" id="modalClose" class="modal-close" aria-label="Close modal">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-row grid-2">
+                    <div>
+                        <label class="label" for="titleInput">Title</label>
+                        <input id="titleInput" type="text" class="input" placeholder="What is the objective?" />
+                    </div>
+                    <div>
+                        <label class="label" for="assigneeInput">Assignee</label>
+                        <div class="input-icon">
+                            <span>👤</span>
+                            <input id="assigneeInput" type="text" class="input" placeholder="Team member" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row grid-3">
+                    <div>
+                        <label class="label" for="deadlineInput">Deadline</label>
+                        <div class="input-icon">
+                            <span>📅</span>
+                            <input id="deadlineInput" type="date" class="input" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label" for="prioritySelect">Priority</label>
+                        <select id="prioritySelect" class="select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+                    </div>
+                    <div>
+                        <label class="label" for="statusSelect">Status</label>
+                        <select id="statusSelect" class="select">
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Completed</option>
+              </select>
+                    </div>
+                </div>
+
+                <div class="form-row grid-3">
+                    <div>
+                        <label class="label" for="recurringSelect">Recurring</label>
+                        <select id="recurringSelect" class="select">
+                <option value="none" selected>Off</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+                    </div>
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <div>
+                    <label class="label" for="descriptionInput">Description</label>
+                    <textarea id="descriptionInput" class="textarea" placeholder="Mission details..."></textarea>
+                </div>
+
+                <div>
+                    <label class="label">Subtasks & Milestones</label>
+                    <div class="form-row">
+                        <input id="subtaskInput" type="text" class="input" placeholder="Define subtask..." />
+                        <button type="button" id="addSubtaskButton" class="secondary-button">Add</button>
+                    </div>
+                    <div id="subtaskList" class="subtask-list"></div>
+                </div>
+
+                <div>
+                    <label class="label" for="remarksInput">Additional Remarks</label>
+                    <textarea id="remarksInput" class="textarea" placeholder="Final notes..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-button" id="modalCancelButton">Discard Task</button>
+                <button type="button" class="primary-button" id="modalSaveButton">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="supabase-test.js"></script>
+</body>
+
+</html>
